@@ -1,0 +1,31 @@
+.bg-blue {
+    background-color: #002194; !important;
+}
+
+.mensagem-ok {
+    padding: 1rem;
+    border-radius: 0.25rem;
+    color: #0f5132;
+    background-color: #d1e7dd;
+    border: 1px solid #badbcc;
+}
+
+.mensagem-erro {
+    padding: 1rem;
+    border-radius: 0.25rem;
+    color: #842029;
+    background-color: #f8d7da;
+    border: 1px solid #f5c2c7;
+}
+
+/* estilo p dados da consulta */
+#dados-container p {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+#dados-container p strong {
+    display: inline-block;
+    width: 150px;
+}
+
