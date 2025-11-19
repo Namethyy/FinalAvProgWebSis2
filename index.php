@@ -7,7 +7,6 @@ if (isset($_GET['page'])) {
 
 $viewPath = 'views/' . $page . '.php';
 
-// Verifica se o arquivo da view existe
 if (file_exists($viewPath)) {
     include 'views/layout.php';
 } else {
