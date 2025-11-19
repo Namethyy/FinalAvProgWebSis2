@@ -31,7 +31,6 @@
     </nav>
 </header>
 
-<!-- Conteúdo Principal da Página -->
 <main class="container my-5 flex-grow-1">
     <?php
     // Inclui o conteúdo da view específica (home.php ou cadastro.php)
@@ -52,9 +51,6 @@
 <script src="js/bootstrap.bundle.min.js"></script>
 <script src="js/app.js"></script>
 
-<!-- === INÍCIO: MODAIS === -->
-
-<!-- Modal de Informação (Para erros de validação, etc.) -->
 <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -63,7 +59,6 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body" id="infoModalBody">
-                <!-- Conteúdo da mensagem será injetado aqui -->
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
@@ -72,7 +67,6 @@
     </div>
 </div>
 
-<!-- Modal de Confirmação (Para exclusão) -->
 <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -81,7 +75,6 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body" id="confirmModalBody">
-                <!-- Conteúdo da mensagem será injetado aqui -->
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
@@ -90,7 +83,5 @@
         </div>
     </div>
 </div>
-<!-- === FIM: MODAIS === -->
-
 </body>
 </html>
