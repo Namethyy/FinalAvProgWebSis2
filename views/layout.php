@@ -1,3 +1,4 @@
+<!-- Por favor, abra pelo index.php -->
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -10,10 +11,11 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
 
+<!-- Header -->
 <header>
     <nav class="navbar navbar-expand-lg navbar-dark bg-blue">
         <div class="container">
-            <a class="navbar-brand" href="index.php?page=home">Fazbear Soft</a>
+            <a class="navbar-brand" href="index.php?page=home">Consulta API</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -33,19 +35,17 @@
 
 <main class="container my-5 flex-grow-1">
     <?php
-    // Inclui o conteúdo da view específica (home.php ou cadastro.php)
-    // A variável $viewPath foi definida no index.php
     if (isset($viewPath) && file_exists($viewPath)) {
         include $viewPath;
     } else {
-        echo "<div class='alert alert-danger'>Erro: Arquivo da view não encontrado.</div>";
+        echo "<script> alert('Não é possível abrir a view diretamente. Por favor, vá para o index.php')</script>;";
     }
     ?>
 </main>
 
 <!-- Rodapé -->
 <footer class="bg-blue text-white text-center p-3 mt-auto">
-    <p>&copy; <?php echo date('Y'); ?> - Avaliação 2 - Programação Web</p>
+    <p>Feito por Luan Porath e Nicolas Giovani</p>
 </footer>
 
 <script src="js/bootstrap.bundle.min.js"></script>

@@ -1,9 +1,4 @@
-// js/app.js
-
-// Espera o DOM carregar completamente
 document.addEventListener('DOMContentLoaded', () => {
-
-    // --- Seletores de Elementos ---
     const formConsulta = document.getElementById('form-consulta');
     const inputConsultaId = document.getElementById('consulta-id');
 
@@ -20,11 +15,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const inputAlterarEndereco = document.getElementById('alterar-endereco');
     const inputAlterarEmail = document.getElementById('alterar-email');
 
-    // Instâncias dos Modais (requer Bootstrap JS)
     let infoModalInstance = null;
     let confirmModalInstance = null;
 
-    // Elementos dos modais (definidos no layout.php)
     const infoModalElement = document.getElementById('infoModal');
     const infoModalLabel = document.getElementById('infoModalLabel');
     const infoModalBody = document.getElementById('infoModalBody');
@@ -34,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const confirmModalBody = document.getElementById('confirmModalBody');
     let confirmModalBtn = document.getElementById('confirmModalBtn'); // Usar 'let' pois será clonado
 
-    // Inicializa as instâncias dos modais
+
     if (infoModalElement) {
         infoModalInstance = new bootstrap.Modal(infoModalElement);
     }
@@ -42,20 +35,10 @@ document.addEventListener('DOMContentLoaded', () => {
         confirmModalInstance = new bootstrap.Modal(confirmModalElement);
     }
 
-
-    // URL base da API
     const API_URL = 'https://bu.furb.br/mcardoso/progWeb/apiRestAval.php/cadastro/';
-
-    // Variável para armazenar o ID consultado
     let idConsultado = null;
 
-    // --- Funções ---
-
-    /**
-     * Exibe o modal de informação
-     * @param {string} title - Título do modal
-     * @param {string} message - Mensagem a ser exibida
-     */
+    // ====== Funções =========
     function showInfoModal(title, message) {
         if (!infoModalInstance) return;
 
@@ -64,53 +47,29 @@ document.addEventListener('DOMContentLoaded', () => {
         infoModalInstance.show();
     }
 
-    /**
-     * Exibe o modal de confirmação
-     * @param {string} title - Título do modal
-     * @param {string} message - Mensagem de confirmação
-     * @param {function} onConfirm - Função a ser executada ao confirmar
-     */
+
     function showConfirmModal(title, message, onConfirm) {
         if (!confirmModalInstance) return;
-
         confirmModalLabel.textContent = title;
         confirmModalBody.textContent = message;
 
-        // Remove listeners antigos para evitar chamadas múltiplas
-        // Clonando o botão e substituindo-o
         const newConfirmBtn = confirmModalBtn.cloneNode(true);
         confirmModalBtn.parentNode.replaceChild(newConfirmBtn, confirmModalBtn);
-
-        // Atualiza a referência
         confirmModalBtn = newConfirmBtn;
-
-        // Adiciona o novo listener
         confirmModalBtn.addEventListener('click', () => {
-            onConfirm(); // Executa a função de callback
+            onConfirm();
             confirmModalInstance.hide();
-        }, { once: true }); // Garante que o listener rode só uma vez
-
+        }, { once: true });
         confirmModalInstance.show();
     }
 
-
-    /**
-     * Exibe a mensagem de status (Ok/Erro)
-     * @param {string} status - "Ok" ou "Erro"
-     * @param {string} mensagem - A mensagem retornada pela API
-     */
     function mostrarMensagem(status, mensagem) {
-        divMensagemStatus.innerHTML = ''; // Limpa mensagens anteriores
+        divMensagemStatus.innerHTML = '';
         divMensagemStatus.style.display = 'block';
-
         const classe = (status.toLowerCase() === 'ok') ? 'mensagem-ok' : 'mensagem-erro';
-
         divMensagemStatus.innerHTML = `<div class="${classe}" role="alert">${mensagem}</div>`;
     }
 
-    /**
-     * Limpa os resultados e formulários
-     */
     function resetarCampos() {
         divMensagemStatus.style.display = 'none';
         divResultadoConsulta.style.display = 'none';
@@ -120,28 +79,22 @@ document.addEventListener('DOMContentLoaded', () => {
         idConsultado = null;
     }
 
-    /**
-     * Função para fazer a requisição GET (Consultar)
-     */
     async function consultarDados(id) {
-        resetarCampos(); // Limpa dados antigos
-
+        resetarCampos();
         try {
             const response = await fetch(API_URL + id, {
                 method: 'GET'
             });
-
             if (!response.ok) {
-                throw new Error(`Erro na requisição: ${response.statusText}`);
+                throw new Error(`Falha na requisição! ${response.statusText}`);
             }
-
             const data = await response.json();
 
-            // Verifica se os dados esperados existem
+            // Valida se os dados esperados existem
             if (data && data.id) {
                 idConsultado = data.id;
 
-                // 1. Exibir dados na div #resultado-consulta
+                // Atualiza a div de resultado da consulta
                 divDadosContainer.innerHTML = `
                     <p><strong>ID:</strong> ${data.id}</p>
                     <p><strong>Nome:</strong> ${data.nome}</p>
@@ -151,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 `;
                 divResultadoConsulta.style.display = 'block';
 
-                // 2. Preencher e exibir formulário de alteração
+                // Preencher e exibir formulário de alteração
                 inputAlterarId.value = data.id;
                 inputAlterarNome.value = data.nome;
                 inputAlterarDepartamento.value = data.departamento;
@@ -164,37 +117,30 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
         } catch (error) {
-            console.error('Erro ao consultar:', error);
-            mostrarMensagem('Erro', `Falha ao consultar dados. (Erro: ${error.message})`);
+            console.error('A consulta falhou! ', error);
+            mostrarMensagem('Erro', `Falhou ao consultar os dados! ${error.message}`);
         }
     }
 
-    /**
-     * Função para fazer a requisição DELETE (Excluir)
-     */
     async function excluirDados() {
         if (!idConsultado) return;
-
-        // Substitui o confirm() pelo modal
         showConfirmModal(
             'Confirmar Exclusão',
             `Tem certeza que deseja excluir o cadastro ID: ${idConsultado}?`,
-            async () => { // Esta é a função onConfirm (callback)
+            async () => {
                 try {
                     const response = await fetch(API_URL + idConsultado, {
                         method: 'DELETE'
                     });
-
                     const data = await response.json();
-
                     mostrarMensagem(data.status, data.mensagem);
 
-                    // Se a exclusão foi OK, limpar os campos
+                    // Se a exclusão foi bem-sucedida, limpar os campos
                     if (data.status.toLowerCase() === 'ok') {
                         // Atraso para o usuário ler a msg
                         setTimeout(() => {
                             resetarCampos();
-                            inputConsultaId.value = ''; // Limpa o campo de consulta
+                            inputConsultaId.value = '';
                         }, 2000);
                     }
 
@@ -202,19 +148,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     console.error('Erro ao excluir:', error);
                     mostrarMensagem('Erro', `Falha ao excluir dados. (Erro: ${error.message})`);
                 }
-            } // Fim da função onConfirm
+            }
         );
     }
-
-    /**
-     * Função para fazer a requisição PUT (Alterar)
-     */
     async function alterarDados(event) {
-        event.preventDefault(); // Impede o envio padrão do formulário
-
+        event.preventDefault();
         if (!idConsultado) return;
-
-        // Coleta os dados do formulário de alteração
+        // Inputs do formulário de alteração
         const dadosParaAlterar = {
             id: parseInt(inputAlterarId.value, 10),
             nome: inputAlterarNome.value,
@@ -231,14 +171,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 body: JSON.stringify(dadosParaAlterar)
             });
-
             const data = await response.json();
-
             mostrarMensagem(data.status, data.mensagem);
 
-            // Se a alteração foi OK, atualiza os dados na tela
+            // Alteração bem sucedida?
             if (data.status.toLowerCase() === 'ok') {
-                // Re-exibe os dados atualizados
+                // Atualiza o conteudo na tela
                 divDadosContainer.innerHTML = `
                     <p><strong>ID:</strong> ${dadosParaAlterar.id}</p>
                     <p><strong>Nome:</strong> ${dadosParaAlterar.nome}</p>
@@ -247,29 +185,26 @@ document.addEventListener('DOMContentLoaded', () => {
                     <p><strong>Email:</strong> ${dadosParaAlterar.email}</p>
                 `;
             }
-
         } catch (error) {
             console.error('Erro ao alterar:', error);
             mostrarMensagem('Erro', `Falha ao alterar dados. (Erro: ${error.message})`);
         }
     }
 
-    // --- Event Listeners ---
+    // ========== Listeners ==========
 
-    // 1. Listener para o formulário de CONSULTA
+    // Listener para o formulário de consulta
     if (formConsulta) {
         formConsulta.addEventListener('submit', (event) => {
-            event.preventDefault(); // Impede o envio padrão do formulário
+            event.preventDefault();
             const id = inputConsultaId.value;
             const idNumerico = parseInt(id, 10);
 
-            // --- VALIDAÇÃO ADICIONADA ---
+            // Validar se o id é maior que 0
             if (!id || idNumerico <= 0) {
-                // Chama o modal de informação
                 showInfoModal('Valor Inválido', 'O ID informado deve ser um número maior que zero.');
-                return; // Para a execução
+                return;
             }
-            // --- FIM DA VALIDAÇÃO ---
 
             if (id) {
                 consultarDados(id);
@@ -277,14 +212,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2. Listener para o botão de EXCLUSÃO
+    // Listener para o botão de exclusão
     if (btnExcluir) {
         btnExcluir.addEventListener('click', excluirDados);
     }
 
-    // 3. Listener para o formulário de ALTERAÇÃO
+    // Listener para o formulário de alteração
     if (formAlteracao) {
         formAlteracao.addEventListener('submit', alterarDados);
     }
-
 });

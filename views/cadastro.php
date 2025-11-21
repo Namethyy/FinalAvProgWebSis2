@@ -1,3 +1,4 @@
+<!-- Por favor, abra pelo index.php -->
 <section class="mb-5">
     <h1 class="mb-4">Cadastro e Gerenciamento</h1>
     <form id="form-consulta" class="mb-4 p-4 border rounded-3 bg-light">

@@ -11,6 +11,5 @@ if (file_exists($viewPath)) {
     include 'views/layout.php';
 } else {
     http_response_code(404);
-    echo "<h1>Erro 404</h1><p>Página não encontrada.</p>";
 }
 ?>
